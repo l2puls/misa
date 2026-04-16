@@ -1,0 +1,27 @@
+[tool.poetry]
+name = "misa"
+version = "0.1.0"
+description = "Механизм Инфраструктурного Сканирования и Алертов"
+authors = ["MISA"]
+readme = "README.md"
+packages = [{ include = "core" }, { include = "transports" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+aiogram = "^3.7"
+psutil = "^5.9"
+docker = "^7.0"
+aiosqlite = "^0.20"
+pydantic-settings = "^2.2"
+aiohttp-socks = "^0.9"
+
+[tool.poetry.scripts]
+misa = "main:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

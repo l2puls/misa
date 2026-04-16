@@ -1,0 +1,36 @@
+services:
+  misa:
+    build: .
+    container_name: misa
+    restart: unless-stopped
+
+    pid: host          # share host PID namespace → psutil sees host processes
+    network_mode: host # share host network → accurate interface stats
+
+    volumes:
+      # Host filesystem — used by du for "top folders" scan (read-only)
+      - /:/host:ro
+      # Docker socket — container inspection
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # systemd journal logs
+      - /var/log/journal:/var/log/journal:ro
+      - /run/log/journal:/run/log/journal:ro
+      # Persistent SQLite
+      - misa_data:/data
+
+    environment:
+      PYTHONPATH: /app
+      HOST_ROOT: /host     # scanner uses this for du instead of /
+      DB_PATH: /data/misa.db
+
+    env_file:
+      - .env
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  misa_data:
